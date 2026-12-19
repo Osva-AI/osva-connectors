@@ -2,7 +2,7 @@
 
 **Requires Node.js 24+.** Depends on [`@osva-ai/connector-sdk@1.1.4`](https://www.npmjs.com/package/@osva-ai/connector-sdk).
 
-**Recommended npm version:** **`0.1.1`** (SDK **`1.1.4`** on the tarball). Registry **`0.1.0`** may remain on npm with an earlier SDK pin; prefer **`0.1.1`** for new installs.
+**Recommended npm version:** **`0.1.2`** (SDK **`1.1.4`** on the tarball). Registry **`0.1.1`** and **`0.1.0`** remain available; prefer **`0.1.2`** for managed OAuth STDIO support.
 
 ## Google Cloud and GA4 access
 
@@ -24,7 +24,7 @@ Credentials are **never** accepted through MCP tool arguments.
 ### POSIX (bash/zsh)
 
 ```bash
-npm install @osva-ai/connector-ga4@0.1.1
+npm install @osva-ai/connector-ga4@0.1.2
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
 export OSVA_CONNECTOR_GA4_PROPERTY_ID="123456789"
 npx osva-connector-ga4
@@ -33,7 +33,7 @@ npx osva-connector-ga4
 ### Windows (PowerShell)
 
 ```powershell
-npm install @osva-ai/connector-ga4@0.1.1
+npm install @osva-ai/connector-ga4@0.1.2
 $env:GOOGLE_APPLICATION_CREDENTIALS = "C:\path\to\service-account.json"
 $env:OSVA_CONNECTOR_GA4_PROPERTY_ID = "123456789"
 npx osva-connector-ga4
@@ -58,7 +58,7 @@ Do not commit service account JSON or store it in tracked files. Inject paths an
   "mcpServers": {
     "osva-ga4": {
       "command": "npx",
-      "args": ["-y", "@osva-ai/connector-ga4@0.1.1"],
+      "args": ["-y", "@osva-ai/connector-ga4@0.1.2"],
       "env": {
         "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/service-account.json",
         "OSVA_CONNECTOR_GA4_PROPERTY_ID": "123456789"
@@ -118,8 +118,8 @@ On Windows, some hosts accept `"command": "npx.cmd"`.
 In a **fresh temporary directory** (not the monorepo):
 
 ```bash
-npm install @osva-ai/connector-ga4@0.1.1 @modelcontextprotocol/client@2.0.0
-npm view @osva-ai/connector-ga4@0.1.1 version
+npm install @osva-ai/connector-ga4@0.1.2 @modelcontextprotocol/client@2.0.0
+npm view @osva-ai/connector-ga4@0.1.2 version
 npm view @osva-ai/connector-ga4 bin
 ```
 

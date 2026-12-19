@@ -2,7 +2,7 @@
 
 **Requires Node.js 24+.** Depends on [`@osva-ai/connector-sdk@1.1.4`](https://www.npmjs.com/package/@osva-ai/connector-sdk).
 
-**Recommended npm version:** **`0.1.0`** (SDK **`1.1.4`** on the tarball).
+**Recommended npm version:** **`0.1.1`** (SDK **`1.1.4`** on the tarball). Registry **`0.1.0`** remains available; prefer **`0.1.1`** for managed OAuth STDIO support.
 
 ## Google Cloud and Search Console access
 
@@ -25,7 +25,7 @@ Credentials are **never** accepted through MCP tool arguments.
 ## Install from npm (after publication)
 
 ```bash
-npm install @osva-ai/connector-gsc@0.1.0
+npm install @osva-ai/connector-gsc@0.1.1
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
 export OSVA_CONNECTOR_GSC_SITE_URL="https://example.com/"
 npx osva-connector-gsc
@@ -48,7 +48,7 @@ npx osva-connector-gsc
   "mcpServers": {
     "osva-gsc": {
       "command": "npx",
-      "args": ["-y", "@osva-ai/connector-gsc@0.1.0"],
+      "args": ["-y", "@osva-ai/connector-gsc@0.1.1"],
       "env": {
         "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/service-account.json",
         "OSVA_CONNECTOR_GSC_SITE_URL": "https://example.com/"

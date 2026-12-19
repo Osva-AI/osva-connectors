@@ -2,7 +2,7 @@
 
 OSVA Connector Profile V1 **read-only** MCP connector for Google Search Console (GSC).
 
-**Recommended npm version:** **`0.1.0`** (see [docs/INSTALL-GSC.md](../../docs/INSTALL-GSC.md)). Repository **`0.1.1`** is pending registry publication.
+**Recommended npm version:** **`0.1.1`** (see [docs/INSTALL-GSC.md](../../docs/INSTALL-GSC.md)).
 
 ## Capabilities
 

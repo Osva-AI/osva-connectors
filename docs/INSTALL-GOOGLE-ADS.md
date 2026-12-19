@@ -2,7 +2,7 @@
 
 **Requires Node.js 24+.** Depends on [`@osva-ai/connector-sdk@1.1.4`](https://www.npmjs.com/package/@osva-ai/connector-sdk).
 
-**Recommended npm version:** **`0.1.1`** (SDK **`1.1.4`** on the tarball). Registry **`0.1.0`** may remain on npm with an earlier SDK pin; prefer **`0.1.1`** for new installs.
+**Recommended npm version:** **`0.1.2`** (SDK **`1.1.4`** on the tarball). Registry **`0.1.1`** and **`0.1.0`** remain available; prefer **`0.1.2`** for managed OAuth STDIO support.
 
 ## Google Cloud and Google Ads access
 
@@ -36,7 +36,7 @@ Credentials are **never** accepted through MCP tool arguments.
 ## Install from npm (after publication)
 
 ```bash
-npm install @osva-ai/connector-google-ads@0.1.1
+npm install @osva-ai/connector-google-ads@0.1.2
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
 export OSVA_CONNECTOR_GOOGLE_ADS_ALLOWED_CUSTOMERS="1234567890"
 npx osva-connector-google-ads
@@ -62,7 +62,7 @@ npx osva-connector-google-ads
   "mcpServers": {
     "osva-google-ads": {
       "command": "npx",
-      "args": ["-y", "@osva-ai/connector-google-ads@0.1.1"],
+      "args": ["-y", "@osva-ai/connector-google-ads@0.1.2"],
       "env": {
         "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/credentials.json",
         "OSVA_CONNECTOR_GOOGLE_ADS_ALLOWED_CUSTOMERS": "1234567890"

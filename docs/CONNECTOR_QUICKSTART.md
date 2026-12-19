@@ -144,7 +144,7 @@ Full install guide: [INSTALL.md](./INSTALL.md).
 
 ---
 
-## Golden Path C — GA4 read-only (`@osva-ai/connector-ga4@0.1.1`)
+## Golden Path C — GA4 read-only (`@osva-ai/connector-ga4@0.1.2`)
 
 Requires **Google Cloud** credentials with **Analytics read-only** scope on a GA4 property you control.
 
@@ -159,7 +159,7 @@ Requires **Google Cloud** credentials with **Analytics read-only** scope on a GA
 **POSIX:**
 
 ```bash
-npm install @osva-ai/connector-ga4@0.1.1
+npm install @osva-ai/connector-ga4@0.1.2
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
 export OSVA_CONNECTOR_GA4_PROPERTY_ID="YOUR_NUMERIC_PROPERTY_ID"
 npx osva-connector-ga4
@@ -168,7 +168,7 @@ npx osva-connector-ga4
 **Windows (PowerShell):**
 
 ```powershell
-npm install @osva-ai/connector-ga4@0.1.1
+npm install @osva-ai/connector-ga4@0.1.2
 $env:GOOGLE_APPLICATION_CREDENTIALS = "C:\path\to\service-account.json"
 $env:OSVA_CONNECTOR_GA4_PROPERTY_ID = "YOUR_NUMERIC_PROPERTY_ID"
 npx osva-connector-ga4
@@ -181,7 +181,7 @@ npx osva-connector-ga4
   "mcpServers": {
     "osva-ga4": {
       "command": "npx",
-      "args": ["-y", "@osva-ai/connector-ga4@0.1.1"],
+      "args": ["-y", "@osva-ai/connector-ga4@0.1.2"],
       "env": {
         "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/service-account.json",
         "OSVA_CONNECTOR_GA4_PROPERTY_ID": "YOUR_NUMERIC_PROPERTY_ID"

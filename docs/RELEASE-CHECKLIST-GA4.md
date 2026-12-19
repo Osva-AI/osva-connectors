@@ -4,6 +4,8 @@ Use this checklist for the **first public npm release (`0.1.0`)** and subsequent
 
 **M19 verified publication (2026-11-06):** `@osva-ai/connector-ga4@0.1.1` on npm with **`@osva-ai/connector-sdk@1.1.4`**. Record: [M19_PUBLICATION_RECORD.md](./M19_PUBLICATION_RECORD.md).
 
+**Managed OAuth STDIO (`0.1.2`):** `@osva-ai/connector-ga4@0.1.2` published on npm — reconcile `docs/connector-catalog.json` (`publishedVersion`) and install pins after verification.
+
 Publishing is **independent** from other connectors (workflow: [npm-release-ga4.yml](../.github/workflows/npm-release-ga4.yml)).
 
 ## Engineering verification (repository)
@@ -15,7 +17,7 @@ Publishing is **independent** from other connectors (workflow: [npm-release-ga4.
 - [ ] `pnpm --filter @osva-ai/connector-ga4 build` produces `packages/ga4/dist`
 - [ ] `pnpm test:package-acceptance:ga4` passes (tarball install + MCP smoke outside repo)
 - [ ] `pnpm verify:boundaries` passes
-- [ ] `packages/ga4/package.json` `version` matches `CONNECTOR_VERSION` in `src/constants.ts` (`0.1.1` for M19.3 patch)
+- [ ] `packages/ga4/package.json` `version` matches `CONNECTOR_VERSION` in `src/constants.ts` (`0.1.2` current release)
 - [ ] `git status` clean at release commit
 - [ ] `git diff --check` clean
 
