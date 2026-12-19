@@ -30,10 +30,10 @@ Developer tokens are **optional** (legacy). New integrations after the September
 
 ## Authentication
 
-Credential paths via [`google-auth-library`](https://github.com/googleapis/google-auth-library-nodejs):
+Credential paths:
 
-1. Application Default Credentials (authorized user or metadata)
-2. Service account JSON via `GOOGLE_APPLICATION_CREDENTIALS`
+1. **Standalone:** Application Default Credentials or `GOOGLE_APPLICATION_CREDENTIALS` via [`google-auth-library`](https://github.com/googleapis/google-auth-library-nodejs)
+2. **OSVA-managed STDIO:** `OSVA_CONNECTOR_GOOGLE_ADS_ACCESS_TOKEN` with `OSVA_MANAGED_CONNECTOR_STDIO=true` (fails closed when the token is missing)
 
 OAuth scope: `https://www.googleapis.com/auth/adwords`
 

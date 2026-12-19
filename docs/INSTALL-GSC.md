@@ -8,9 +8,9 @@
 
 1. Create or select a [Google Cloud project](https://console.cloud.google.com/).
 2. Enable **Google Search Console API**.
-3. Credentials:
-   - **Service account:** download JSON, set `GOOGLE_APPLICATION_CREDENTIALS`.
-   - **ADC:** `gcloud auth application-default login` or GCP metadata.
+3. Credentials (never through MCP tool arguments):
+   - **Standalone ADC / service account:** service account JSON via `GOOGLE_APPLICATION_CREDENTIALS`, or Application Default Credentials (`gcloud auth application-default login`, GCP metadata).
+   - **OSVA-managed integration:** host-injected OAuth access token via `OSVA_CONNECTOR_GSC_ACCESS_TOKEN` with `OSVA_MANAGED_CONNECTOR_STDIO=true` (no interactive OAuth in the STDIO process).
 4. In **Search Console → Settings → Users and permissions**, grant the principal access to each property (Full or Restricted as needed).
 
 OAuth scopes:
@@ -33,11 +33,13 @@ npx osva-connector-gsc
 
 ## Environment variables
 
-| Variable                         | Required         | Notes                                          |
-| -------------------------------- | ---------------- | ---------------------------------------------- |
-| `GOOGLE_APPLICATION_CREDENTIALS` | Service accounts | Path to JSON key                               |
-| `OSVA_CONNECTOR_GSC_SITE_URL`    | No               | Default `https://…/` or `sc-domain:…` property |
-| `OSVA_CONNECTOR_GSC_TIMEOUT_MS`  | No               | Total deadline ms (default `30000`)            |
+| Variable                          | Required                         | Notes                                                        |
+| --------------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| `OSVA_CONNECTOR_GSC_ACCESS_TOKEN` | OSVA-managed stdio               | OAuth access token from the host                             |
+| `OSVA_MANAGED_CONNECTOR_STDIO`    | With access token injection      | Set `true` for managed execution; fails closed without token |
+| `GOOGLE_APPLICATION_CREDENTIALS`  | Standalone service account / ADC | Path to JSON key                                             |
+| `OSVA_CONNECTOR_GSC_SITE_URL`     | No                               | Default `https://…/` or `sc-domain:…` property               |
+| `OSVA_CONNECTOR_GSC_TIMEOUT_MS`   | No                               | Total deadline ms (default `30000`)                          |
 
 ## MCP host (stdio)
 

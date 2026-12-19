@@ -61,6 +61,8 @@ describe("GSC STDIO entrypoint", () => {
       arguments: {},
     });
     expect(result.isError).not.toBe(true);
-    expect(server.getLastAuthorization()).toBe(`Bearer ${FAKE_GSC_ACCESS_TOKEN}`);
+    expect(server.getLastAuthorization()).toBe(
+      `Bearer ${FAKE_GSC_ACCESS_TOKEN}`,
+    );
   }, 60_000);
 });

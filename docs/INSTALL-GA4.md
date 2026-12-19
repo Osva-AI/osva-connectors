@@ -8,9 +8,9 @@
 
 1. Create or select a [Google Cloud project](https://console.cloud.google.com/).
 2. Enable **Google Analytics Data API** and **Google Analytics Admin API** for that project.
-3. Choose credentials:
-   - **Service account (typical for servers):** create a service account, download JSON, set `GOOGLE_APPLICATION_CREDENTIALS` to its path.
-   - **Application Default Credentials (ADC):** use `gcloud auth application-default login` on a workstation, or the metadata server on GCP.
+3. Choose credentials (never pass secrets through MCP tool arguments):
+   - **Standalone ADC / service account:** create a service account (download JSON → `GOOGLE_APPLICATION_CREDENTIALS`) or use Application Default Credentials (`gcloud auth application-default login`, or GCP metadata).
+   - **OSVA-managed integration:** the MCP host completes Google OAuth and injects a short-lived bearer token via `OSVA_CONNECTOR_GA4_ACCESS_TOKEN` with `OSVA_MANAGED_CONNECTOR_STDIO=true`. The connector does **not** perform interactive OAuth in the STDIO process.
 4. In **Google Analytics → Admin → Property access management**, grant the service account or user at least **Viewer** on each GA4 property you need. Enabling APIs alone does **not** grant Analytics property access.
 
 Required OAuth scope (requested by the connector):
@@ -43,11 +43,13 @@ Do not commit service account JSON or store it in tracked files. Inject paths an
 
 ## Environment variables
 
-| Variable                         | Required             | Notes                                                                                                                   |
-| -------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `GOOGLE_APPLICATION_CREDENTIALS` | For service accounts | Path to service account JSON (standard Google env var)                                                                  |
-| `OSVA_CONNECTOR_GA4_PROPERTY_ID` | No                   | Default numeric GA4 property ID for tools that accept optional `propertyId`                                             |
-| `OSVA_CONNECTOR_GA4_TIMEOUT_MS`  | No                   | Total operation deadline in ms for auth, HTTP, body read, and retry backoff (default `30000`, min `1000`, max `120000`) |
+| Variable                          | Required                         | Notes                                                                                                                   |
+| --------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `OSVA_CONNECTOR_GA4_ACCESS_TOKEN` | OSVA-managed stdio               | OAuth access token from the host (not persisted by the connector)                                                       |
+| `OSVA_MANAGED_CONNECTOR_STDIO`    | With access token injection      | Set `true` when the host manages OAuth; fails closed if the access token is missing                                     |
+| `GOOGLE_APPLICATION_CREDENTIALS`  | Standalone service account / ADC | Path to service account JSON (standard Google env var)                                                                  |
+| `OSVA_CONNECTOR_GA4_PROPERTY_ID`  | No                               | Default numeric GA4 property ID for tools that accept optional `propertyId`                                             |
+| `OSVA_CONNECTOR_GA4_TIMEOUT_MS`   | No                               | Total operation deadline in ms for auth, HTTP, body read, and retry backoff (default `30000`, min `1000`, max `120000`) |
 
 ## MCP host configuration (stdio)
 

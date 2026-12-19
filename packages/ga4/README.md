@@ -123,6 +123,13 @@ Google enforces separate quotas for Core, Realtime, and Admin operations. The co
 
 When Google includes `propertyQuota`, fields use nested **`consumed` / `remaining`** `QuotaStatus` objects (Analytics Data API shape). Flat numeric quota fields are **not** synthesized. Quota is **not guaranteed** on every call; the connector does not set `returnPropertyQuota` on requests.
 
+## Authentication modes
+
+- **Standalone:** Application Default Credentials or `GOOGLE_APPLICATION_CREDENTIALS` (service account JSON).
+- **OSVA-managed STDIO:** the host sets `OSVA_MANAGED_CONNECTOR_STDIO=true` and injects `OSVA_CONNECTOR_GA4_ACCESS_TOKEN`. Managed execution **fails closed** when the token is absent. Interactive OAuth is not performed in the connector process.
+
+See [docs/INSTALL-GA4.md](../../docs/INSTALL-GA4.md) for environment variables.
+
 ## Security and privacy
 
 - Provider dimensions, metrics, and cell values are treated as **untrusted data** (prompt-injection safe handling is the MCP host’s responsibility; this connector does not execute provider strings).

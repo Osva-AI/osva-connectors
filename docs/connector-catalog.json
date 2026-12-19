@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-11T16:47:03.543Z",
+  "generatedAt": "2026-12-19T17:13:01.085Z",
   "connectorCount": 45,
   "sdkPin": "1.1.4",
   "connectors": [
@@ -329,7 +329,7 @@
       "displayName": "OSVA Connector Profile V1 Google Analytics 4 MCP connector (read-only property discovery, metadata, and reporting)",
       "provider": "Google Analytics 4",
       "directory": "packages/ga4",
-      "repositoryVersion": "0.1.1",
+      "repositoryVersion": "0.1.2",
       "publishedVersion": "0.1.1",
       "npmPublishStatus": "published",
       "sdkVersion": "1.1.4",
@@ -337,7 +337,7 @@
       "installGuide": "docs/INSTALL-GA4.md",
       "packageReadme": "packages/ga4/README.md",
       "authentication": {
-        "method": "Service account",
+        "method": "ADC / service account or OSVA-managed OAuth access token",
         "requiredCredentialEnv": ["OSVA_CONNECTOR_GA4_PROPERTY_ID"]
       },
       "tools": {
@@ -473,7 +473,7 @@
       "displayName": "OSVA Connector Profile V1 Google Ads MCP connector (read-only customer discovery, campaign reporting, and constrained GAQL)",
       "provider": "Google Ads",
       "directory": "packages/google-ads",
-      "repositoryVersion": "0.1.1",
+      "repositoryVersion": "0.1.2",
       "publishedVersion": "0.1.1",
       "npmPublishStatus": "published",
       "sdkVersion": "1.1.4",
@@ -481,7 +481,7 @@
       "installGuide": "docs/INSTALL-GOOGLE-ADS.md",
       "packageReadme": "packages/google-ads/README.md",
       "authentication": {
-        "method": "OAuth + developer token",
+        "method": "ADC / service account or OSVA-managed OAuth access token",
         "requiredCredentialEnv": [
           "OSVA_CONNECTOR_GOOGLE_ADS_DEVELOPER_TOKEN",
           "OSVA_CONNECTOR_GOOGLE_ADS_LOGIN_CUSTOMER_ID"
@@ -615,7 +615,7 @@
       "displayName": "OSVA Connector Profile V1 Google Search Console MCP connector (read-only property discovery, search analytics, sitemaps, and URL inspection)",
       "provider": "Google Search Console",
       "directory": "packages/gsc",
-      "repositoryVersion": "0.1.0",
+      "repositoryVersion": "0.1.1",
       "publishedVersion": "0.1.0",
       "npmPublishStatus": "published",
       "sdkVersion": "1.1.4",
@@ -623,7 +623,7 @@
       "installGuide": "docs/INSTALL-GSC.md",
       "packageReadme": "packages/gsc/README.md",
       "authentication": {
-        "method": "Service account",
+        "method": "ADC / service account or OSVA-managed OAuth access token",
         "requiredCredentialEnv": ["OSVA_CONNECTOR_GSC_SITE_URL"]
       },
       "tools": {

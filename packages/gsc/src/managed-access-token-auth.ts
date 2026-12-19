@@ -20,7 +20,9 @@ export {
   parseManagedStdioExecutionFlag,
 } from "./managed-stdio-flag.js";
 
-export function resolveGscAccessTokenProviders(env: NodeJS.ProcessEnv = process.env): {
+export function resolveGscAccessTokenProviders(
+  env: NodeJS.ProcessEnv = process.env,
+): {
   readonly tokenProvider: GscTokenProvider;
   readonly urlInspectionTokenProvider: GscTokenProvider;
 } {

@@ -2,7 +2,7 @@
 
 OSVA Connector Profile V1 **read-only** MCP connector for Google Search Console (GSC).
 
-Target first public npm version **`0.1.0`** — **not published yet**; see [docs/INSTALL-GSC.md](../../docs/INSTALL-GSC.md).
+**Recommended npm version:** **`0.1.0`** (see [docs/INSTALL-GSC.md](../../docs/INSTALL-GSC.md)). Repository **`0.1.1`** is pending registry publication.
 
 ## Capabilities
 
@@ -28,7 +28,7 @@ Eight MCP tools (all read-only):
 
 ## Authentication
 
-Uses [`google-auth-library`](https://github.com/googleapis/google-auth-library-nodejs) Application Default Credentials or `GOOGLE_APPLICATION_CREDENTIALS` (service account JSON path).
+Supports **standalone** Application Default Credentials / `GOOGLE_APPLICATION_CREDENTIALS`, or **OSVA-managed** bearer injection via `OSVA_CONNECTOR_GSC_ACCESS_TOKEN` when `OSVA_MANAGED_CONNECTOR_STDIO=true` (fails closed without the token). Uses [`google-auth-library`](https://github.com/googleapis/google-auth-library-nodejs) for ADC when no access token is supplied.
 
 | Capability                                    | OAuth scope                                           |
 | --------------------------------------------- | ----------------------------------------------------- |
