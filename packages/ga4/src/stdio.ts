@@ -3,14 +3,16 @@ import { serveStdio } from "@osva-ai/connector-sdk";
 
 import { loadGa4Config } from "./config.js";
 import { createGa4Connector } from "./connector.js";
-import { createGoogleAuthTokenProvider } from "./ga4-auth.js";
+import { resolveGa4AccessTokenProvider } from "./managed-access-token-auth.js";
 import { createGa4RestClient } from "./ga4-rest-client.js";
 
 const config = loadGa4Config(process.env);
-const tokenProvider = createGoogleAuthTokenProvider();
+const tokenProvider = resolveGa4AccessTokenProvider(process.env);
 const client = createGa4RestClient({
   tokenProvider,
   requestTimeoutMs: config.requestTimeoutMs,
+  dataApiHost: config.dataApiHost,
+  adminApiHost: config.adminApiHost,
 });
 const connector = createGa4Connector({
   client,

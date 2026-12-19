@@ -4,6 +4,9 @@ import {
   DEFAULT_MAX_ROWS,
   DEFAULT_REQUEST_TIMEOUT_MS,
   GOOGLE_ADS_ALLOWED_CUSTOMERS_ENV,
+  GOOGLE_ADS_ALLOW_TEST_API_HOST_ENV,
+  GOOGLE_ADS_API_HOST,
+  GOOGLE_ADS_API_HOST_OVERRIDE_ENV,
   GOOGLE_ADS_DEVELOPER_TOKEN_ENV,
   GOOGLE_ADS_LOGIN_CUSTOMER_ID_ENV,
   GOOGLE_ADS_MAX_ROWS_ENV,
@@ -81,6 +84,41 @@ function parseOptionalCustomerId(
   }
 }
 
+function parseBooleanFlag(raw: string | undefined, fallback: boolean): boolean {
+  if (raw === undefined || raw.trim().length === 0) {
+    return fallback;
+  }
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "true" || normalized === "1" || normalized === "yes") {
+    return true;
+  }
+  if (normalized === "false" || normalized === "0" || normalized === "no") {
+    return false;
+  }
+  throw new ConnectorSdkError(
+    "CONFIGURATION_ERROR",
+    "Boolean environment flag must be true or false.",
+  );
+}
+
+function resolveApiHost(env: NodeJS.ProcessEnv): string {
+  const allowTest = parseBooleanFlag(
+    env[GOOGLE_ADS_ALLOW_TEST_API_HOST_ENV],
+    false,
+  );
+  const override = env[GOOGLE_ADS_API_HOST_OVERRIDE_ENV]?.trim();
+  if (override !== undefined && override.length > 0) {
+    if (!allowTest) {
+      throw new ConnectorSdkError(
+        "CONFIGURATION_ERROR",
+        "Google Ads API host override requires OSVA_CONNECTOR_GOOGLE_ADS_ALLOW_TEST_API_HOST=true.",
+      );
+    }
+    return new URL(override).origin;
+  }
+  return GOOGLE_ADS_API_HOST;
+}
+
 export function loadGoogleAdsConfig(
   env: NodeJS.ProcessEnv = process.env,
 ): GoogleAdsConfig {
@@ -113,6 +151,7 @@ export function loadGoogleAdsConfig(
     requestTimeoutMs,
     maxRows,
     developerToken,
+    apiHost: resolveApiHost(env),
   });
 
   if (!parsed.success) {

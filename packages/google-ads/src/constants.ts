@@ -1,6 +1,6 @@
 export const CONNECTOR_KEY = "osva-connector-google-ads";
 export const CONNECTOR_NAME = "OSVA Google Ads Connector";
-export const CONNECTOR_VERSION = "0.1.1";
+export const CONNECTOR_VERSION = "0.1.2";
 
 export const ADS_CUSTOMER_LIST_TOOL = "ads.customer.list";
 export const ADS_CUSTOMER_GET_TOOL = "ads.customer.get";
@@ -12,6 +12,8 @@ export const ADS_SEARCH_TERM_PERFORMANCE_TOOL = "ads.searchTerm.performance";
 export const ADS_ASSET_PERFORMANCE_TOOL = "ads.asset.performance";
 export const ADS_REPORT_QUERY_TOOL = "ads.report.query";
 
+export const GOOGLE_ADS_ACCESS_TOKEN_ENV =
+  "OSVA_CONNECTOR_GOOGLE_ADS_ACCESS_TOKEN";
 export const GOOGLE_ADS_LOGIN_CUSTOMER_ID_ENV =
   "OSVA_CONNECTOR_GOOGLE_ADS_LOGIN_CUSTOMER_ID";
 export const GOOGLE_ADS_ALLOWED_CUSTOMERS_ENV =
@@ -20,6 +22,10 @@ export const GOOGLE_ADS_TIMEOUT_MS_ENV = "OSVA_CONNECTOR_GOOGLE_ADS_TIMEOUT_MS";
 export const GOOGLE_ADS_MAX_ROWS_ENV = "OSVA_CONNECTOR_GOOGLE_ADS_MAX_ROWS";
 export const GOOGLE_ADS_DEVELOPER_TOKEN_ENV =
   "OSVA_CONNECTOR_GOOGLE_ADS_DEVELOPER_TOKEN";
+export const GOOGLE_ADS_ALLOW_TEST_API_HOST_ENV =
+  "OSVA_CONNECTOR_GOOGLE_ADS_ALLOW_TEST_API_HOST";
+export const GOOGLE_ADS_API_HOST_OVERRIDE_ENV =
+  "OSVA_CONNECTOR_GOOGLE_ADS_API_HOST";
 
 export const GOOGLE_ADS_SCOPE = "https://www.googleapis.com/auth/adwords";
 

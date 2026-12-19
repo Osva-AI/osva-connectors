@@ -14,6 +14,8 @@ export const ga4ConfigSchema = z
       .int()
       .min(MIN_REQUEST_TIMEOUT_MS)
       .max(MAX_REQUEST_TIMEOUT_MS),
+    dataApiHost: z.string().min(1),
+    adminApiHost: z.string().min(1),
   })
   .strict();
 
