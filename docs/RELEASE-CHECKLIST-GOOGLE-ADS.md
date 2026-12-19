@@ -2,6 +2,8 @@
 
 Publishing uses [npm-release-google-ads.yml](../.github/workflows/npm-release-google-ads.yml) (`workflow_dispatch` only).
 
+**Managed OAuth STDIO (`0.1.2`):** `@osva-ai/connector-google-ads@0.1.2` published on npm — reconcile catalogue and install pins after verification.
+
 ## Engineering verification
 
 - [ ] `main` CI green for release commit
@@ -11,7 +13,7 @@ Publishing uses [npm-release-google-ads.yml](../.github/workflows/npm-release-go
 - [ ] `pnpm --filter @osva-ai/connector-google-ads build`
 - [ ] `pnpm test:package-acceptance:google-ads`
 - [ ] `pnpm verify:boundaries`
-- [ ] `packages/google-ads/package.json` version matches `CONNECTOR_VERSION` in `src/constants.ts` (`0.1.0`)
+- [ ] `packages/google-ads/package.json` version matches `CONNECTOR_VERSION` in `src/constants.ts` (`0.1.2` current release)
 - [ ] Clean `git status` and `git diff --check`
 
 ## Package contents

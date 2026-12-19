@@ -2,6 +2,8 @@
 
 Publishing uses [npm-release-gsc.yml](../.github/workflows/npm-release-gsc.yml) (`workflow_dispatch` only).
 
+**Managed OAuth STDIO (`0.1.1`):** `@osva-ai/connector-gsc@0.1.1` published on npm — reconcile catalogue and install pins after verification.
+
 ## Engineering verification
 
 - [ ] `main` CI green for release commit
@@ -11,7 +13,7 @@ Publishing uses [npm-release-gsc.yml](../.github/workflows/npm-release-gsc.yml) 
 - [ ] `pnpm --filter @osva-ai/connector-gsc build`
 - [ ] `pnpm test:package-acceptance:gsc`
 - [ ] `pnpm verify:boundaries`
-- [ ] `packages/gsc/package.json` version matches `CONNECTOR_VERSION` in `src/constants.ts` (`0.1.0`)
+- [ ] `packages/gsc/package.json` version matches `CONNECTOR_VERSION` in `src/constants.ts` (`0.1.1` current release)
 - [ ] Clean `git status` and `git diff --check`
 
 ## Package contents

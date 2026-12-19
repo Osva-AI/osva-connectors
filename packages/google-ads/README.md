@@ -2,7 +2,7 @@
 
 OSVA Connector Profile V1 **read-only** MCP connector for Google Ads.
 
-Target first public npm version **`0.1.0`** — see [docs/INSTALL-GOOGLE-ADS.md](../../docs/INSTALL-GOOGLE-ADS.md).
+Recommended npm version **`0.1.2`** — see [docs/INSTALL-GOOGLE-ADS.md](../../docs/INSTALL-GOOGLE-ADS.md).
 
 ## Capabilities
 

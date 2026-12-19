@@ -19,7 +19,7 @@ const QUICKSTART_GOLDEN = Object.freeze({
   },
   ga4: {
     package: "@osva-ai/connector-ga4",
-    version: "0.1.1",
+    version: "0.1.2",
     tool: "ga4.property.list",
   },
 });
