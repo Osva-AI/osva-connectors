@@ -9,6 +9,30 @@ import { loadConnectorPackages } from "./release/load-connector-packages.mjs";
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const CATALOG_PATH = path.join(ROOT, "docs", "connector-catalog.json");
 
+/** @param {string} version */
+function parseSemver(version) {
+  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  if (!match) {
+    return null;
+  }
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+/** @param {string} left @param {string} right */
+function semverLessThan(left, right) {
+  const a = parseSemver(left);
+  const b = parseSemver(right);
+  if (!a || !b) {
+    return false;
+  }
+  for (let index = 0; index < 3; index += 1) {
+    if (a[index] !== b[index]) {
+      return a[index] < b[index];
+    }
+  }
+  return false;
+}
+
 test("connector catalog is synchronized with workspace manifests", async () => {
   const raw = await fs.readFile(CATALOG_PATH, "utf8");
   const catalog = JSON.parse(raw);
@@ -28,7 +52,11 @@ test("connector catalog is synchronized with workspace manifests", async () => {
     const row = byPackage.get(pkg.name);
     assert.ok(row, `missing catalog row for ${pkg.name}`);
     assert.equal(row.repositoryVersion, pkg.version);
-    assert.equal(row.publishedVersion, pkg.version);
+    assert.ok(
+      row.publishedVersion === pkg.version ||
+        semverLessThan(row.publishedVersion, pkg.version),
+      `${pkg.name} publishedVersion=${row.publishedVersion} must match or trail repository ${pkg.version}`,
+    );
     assert.equal(row.connectorId, pkg.directory);
     const binKeys = Object.keys(pkg.bin);
     assert.equal(binKeys.length, 1);

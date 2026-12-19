@@ -1,6 +1,6 @@
 export const CONNECTOR_KEY = "osva-connector-ga4";
 export const CONNECTOR_NAME = "OSVA Google Analytics 4 Connector";
-export const CONNECTOR_VERSION = "0.1.1";
+export const CONNECTOR_VERSION = "0.1.2";
 
 export const GA4_PROPERTY_LIST_TOOL = "ga4.property.list";
 export const GA4_PROPERTY_GET_TOOL = "ga4.property.get";
@@ -12,6 +12,14 @@ export const GA4_REPORT_ECOMMERCE_TOOL = "ga4.report.ecommerce";
 
 export const GA4_PROPERTY_ID_ENV = "OSVA_CONNECTOR_GA4_PROPERTY_ID";
 export const GA4_TIMEOUT_MS_ENV = "OSVA_CONNECTOR_GA4_TIMEOUT_MS";
+/** OAuth access token supplied by OSVA managed integration STDIO execution. */
+export const GA4_ACCESS_TOKEN_ENV = "OSVA_CONNECTOR_GA4_ACCESS_TOKEN";
+export const GA4_ALLOW_TEST_API_HOST_ENV =
+  "OSVA_CONNECTOR_GA4_ALLOW_TEST_API_HOST";
+export const GA4_DATA_API_HOST_OVERRIDE_ENV =
+  "OSVA_CONNECTOR_GA4_DATA_API_HOST";
+export const GA4_ADMIN_API_HOST_OVERRIDE_ENV =
+  "OSVA_CONNECTOR_GA4_ADMIN_API_HOST";
 
 export const GA4_READONLY_SCOPE =
   "https://www.googleapis.com/auth/analytics.readonly";

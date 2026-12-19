@@ -10,6 +10,8 @@ export const gscConfigSchema = z
       .int()
       .min(MIN_REQUEST_TIMEOUT_MS)
       .max(MAX_REQUEST_TIMEOUT_MS),
+    webmastersApiHost: z.string().trim().min(1),
+    searchConsoleApiHost: z.string().trim().min(1),
   })
   .strict();
 

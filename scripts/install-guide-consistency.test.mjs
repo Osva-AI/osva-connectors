@@ -15,6 +15,30 @@ const SOURCE_ONLY =
 const LIVE_SECRET =
   /github_pat_[0-9a-zA-Z]{20,}|"private_key":\s*"[^{]|sk_live_[0-9a-zA-Z]{16,}/;
 
+/** @param {string} version */
+function parseSemver(version) {
+  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  if (!match) {
+    return null;
+  }
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+/** @param {string} left @param {string} right */
+function semverLessThan(left, right) {
+  const a = parseSemver(left);
+  const b = parseSemver(right);
+  if (!a || !b) {
+    return false;
+  }
+  for (let index = 0; index < 3; index += 1) {
+    if (a[index] !== b[index]) {
+      return a[index] < b[index];
+    }
+  }
+  return false;
+}
+
 /** @param {string} rel */
 async function readRepoFile(rel) {
   return fs.readFile(rel, "utf8");
@@ -148,7 +172,12 @@ test("catalog schema v2 retains adoption consumer fields", async () => {
     assert.ok(row.connectorKey);
     assert.ok(row.npmPackage);
     assert.ok(row.directory);
-    assert.equal(row.repositoryVersion, row.publishedVersion);
+    if (row.repositoryVersion !== row.publishedVersion) {
+      assert.ok(
+        semverLessThan(row.publishedVersion, row.repositoryVersion),
+        `${row.connectorId} publishedVersion must trail repositoryVersion`,
+      );
+    }
     assert.ok(row.packagedAcceptanceScript);
     assert.ok(row.ciCoverage);
     keys.add(row.connectorKey);

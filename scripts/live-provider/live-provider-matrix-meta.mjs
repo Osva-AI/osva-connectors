@@ -512,7 +512,7 @@ export const CONNECTOR_LIVE_META = {
   },
   "google-ads": {
     provider: "Google Ads",
-    authMethod: "OAuth + developer token",
+    authMethod: "ADC / service account or OSVA-managed OAuth access token",
     priorityGroup: "saas_mutation",
     riskLevel: RISK.HIGH,
     requiredEnv: [
@@ -647,7 +647,7 @@ const REMAINING = [
   [
     "ga4",
     "Google Analytics 4",
-    "Service account",
+    "ADC / service account or OSVA-managed OAuth access token",
     ["OSVA_CONNECTOR_GA4_PROPERTY_ID"],
   ],
   ["gmail", "Gmail", "OAuth", ["OSVA_CONNECTOR_GMAIL_ACCESS_TOKEN"]],
@@ -672,7 +672,7 @@ const REMAINING = [
   [
     "gsc",
     "Google Search Console",
-    "Service account",
+    "ADC / service account or OSVA-managed OAuth access token",
     ["OSVA_CONNECTOR_GSC_SITE_URL"],
   ],
   [

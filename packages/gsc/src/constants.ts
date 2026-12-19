@@ -1,6 +1,6 @@
 export const CONNECTOR_KEY = "osva-connector-gsc";
 export const CONNECTOR_NAME = "OSVA Google Search Console Connector";
-export const CONNECTOR_VERSION = "0.1.0";
+export const CONNECTOR_VERSION = "0.1.1";
 
 export const GSC_PROPERTY_LIST_TOOL = "gsc.property.list";
 export const GSC_PROPERTY_GET_TOOL = "gsc.property.get";
@@ -11,8 +11,15 @@ export const GSC_SITEMAP_LIST_TOOL = "gsc.sitemap.list";
 export const GSC_SITEMAP_GET_TOOL = "gsc.sitemap.get";
 export const GSC_URL_INSPECT_TOOL = "gsc.url.inspect";
 
+export const GSC_ACCESS_TOKEN_ENV = "OSVA_CONNECTOR_GSC_ACCESS_TOKEN";
 export const GSC_SITE_URL_ENV = "OSVA_CONNECTOR_GSC_SITE_URL";
 export const GSC_TIMEOUT_MS_ENV = "OSVA_CONNECTOR_GSC_TIMEOUT_MS";
+export const GSC_ALLOW_TEST_API_HOST_ENV =
+  "OSVA_CONNECTOR_GSC_ALLOW_TEST_API_HOST";
+export const GSC_WEBMASTERS_API_HOST_OVERRIDE_ENV =
+  "OSVA_CONNECTOR_GSC_WEBMASTERS_API_HOST";
+export const GSC_SEARCH_CONSOLE_API_HOST_OVERRIDE_ENV =
+  "OSVA_CONNECTOR_GSC_SEARCH_CONSOLE_API_HOST";
 
 /** Default scope for sites, search analytics, and sitemaps. */
 export const GSC_READONLY_SCOPE =

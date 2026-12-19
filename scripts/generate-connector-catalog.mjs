@@ -16,6 +16,48 @@ const OUT = path.join(ROOT, "docs", "connector-catalog.json");
 
 const SDK_PIN = "1.1.4";
 
+/** @param {string} version */
+function parseSemver(version) {
+  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  if (!match) {
+    return null;
+  }
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+/** @param {string} left @param {string} right */
+function semverLessThan(left, right) {
+  const a = parseSemver(left);
+  const b = parseSemver(right);
+  if (!a || !b) {
+    return false;
+  }
+  for (let index = 0; index < 3; index += 1) {
+    if (a[index] !== b[index]) {
+      return a[index] < b[index];
+    }
+  }
+  return false;
+}
+
+/** @returns {Promise<Map<string, string>>} */
+async function loadExistingPublishedVersions() {
+  /** @type {Map<string, string>} */
+  const map = new Map();
+  try {
+    const raw = await fs.readFile(OUT, "utf8");
+    const catalog = JSON.parse(raw);
+    for (const row of catalog.connectors ?? []) {
+      if (row.connectorId && row.publishedVersion) {
+        map.set(row.connectorId, row.publishedVersion);
+      }
+    }
+  } catch {
+    // First generation or missing catalog — no registry pins to preserve.
+  }
+  return map;
+}
+
 /** @param {string} directory */
 function installGuideRelativePath(directory) {
   if (directory === "github") {
@@ -83,6 +125,7 @@ function classifyTools(toolMap) {
 }
 
 async function main() {
+  const existingPublishedVersions = await loadExistingPublishedVersions();
   const entries = await fs.readdir(PACKAGES_DIR, { withFileTypes: true });
   const catalog = [];
 
@@ -123,6 +166,16 @@ async function main() {
         ? "scripts/package-acceptance.mjs"
         : `scripts/package-acceptance-${directory}.mjs`;
 
+    const repositoryVersion = manifest.version;
+    const previousPublished = existingPublishedVersions.get(directory);
+    let publishedVersion = repositoryVersion;
+    if (
+      previousPublished &&
+      semverLessThan(previousPublished, repositoryVersion)
+    ) {
+      publishedVersion = previousPublished;
+    }
+
     catalog.push({
       connectorId: directory,
       connectorKey: binKeys[0],
@@ -133,8 +186,8 @@ async function main() {
           : directory,
       provider: liveMeta?.provider ?? directory,
       directory: `packages/${directory}`,
-      repositoryVersion: manifest.version,
-      publishedVersion: manifest.version,
+      repositoryVersion,
+      publishedVersion,
       npmPublishStatus: "published",
       sdkVersion: SDK_PIN,
       mcpTransport: "stdio",

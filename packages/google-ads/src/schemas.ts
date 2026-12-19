@@ -20,6 +20,7 @@ export const googleAdsConfigSchema = z
       .default(DEFAULT_REQUEST_TIMEOUT_MS),
     maxRows: z.number().int().min(MIN_MAX_ROWS).max(MAX_MAX_ROWS).default(100),
     developerToken: z.string().optional(),
+    apiHost: z.string().trim().min(1),
   })
   .strict();
 
